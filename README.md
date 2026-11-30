@@ -21,3 +21,18 @@
 ![019](https://github.com/user-attachments/assets/2631fee6-c12c-4efc-a4a5-bec6a0d86d46)
 ![020](https://github.com/user-attachments/assets/e84d37fc-bf11-424a-b590-8b7ca08b4edd)
 ![021](https://github.com/user-attachments/assets/2ef1ef0a-3b1f-4eb9-9512-bfcd7573d0ee)
+
+## 실행 방법
+
+1. MySQL에 `kgh` 데이터베이스를 생성하고 `DB` 파일의 쿼리로 테이블을 만듭니다.
+2. 아래 환경 변수를 설정합니다. (IntelliJ 실행 설정의 Environment variables 또는 터미널의 `export`)
+
+| 환경 변수 | 설명 |
+| --- | --- |
+| `DB_PASSWORD` | 로컬 MySQL 계정 비밀번호 |
+| `TOSS_CLIENT_KEY` | 토스페이먼츠 테스트 클라이언트 키 (`test_ck_...`) |
+| `TOSS_SECRET_KEY` | 토스페이먼츠 테스트 시크릿 키 (`test_sk_...`) |
+
+3. `./mvnw spring-boot:run` 으로 실행합니다.
+
+설정 항목의 전체 예시는 `src/main/resources/application-example.yml` 에 있습니다. 비밀번호와 키는 저장소에 커밋하지 말고 환경 변수로만 전달하세요.

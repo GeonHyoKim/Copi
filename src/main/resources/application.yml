@@ -9,19 +9,20 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3307/kgh?useUnicode=true&characterEncoding=utf8&autoReconnect=true&serverTimezone=Asia/Seoul&useOldAliasMetadataBehavior=true&zeroDateTimeNehavior=convertToNull
     username: root
-    password:
+    password: ${DB_PASSWORD:}
 
   servlet:
     multipart:
       enabled: true
       max-file-size: 10MB
+
 custom:
   file:
-   dir: C:/kgh/upload
+    dir: C:/kgh/upload
 
 payment:
   toss:
-    test_client_api_key : test_ck_EP59LybZ8BKvwNzyLRkW36GYo7pR
-    test_secrete_api_key : test_sk_oEjb0gm23PY9MXL026DkVpGwBJn5
-    success_url : "http://localhost:8080/api/v1/payment/toss/success"
-    fail_url : "http://localhost:8080/api/v1/payment/toss/fail"
+    test_client_api_key: ${TOSS_CLIENT_KEY:}
+    test_secret_api_key: ${TOSS_SECRET_KEY:}
+    success_url: "http://localhost:8080/api/v1/payment/toss/success"
+    fail_url: "http://localhost:8080/api/v1/payment/toss/fail"

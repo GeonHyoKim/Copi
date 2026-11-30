@@ -12,6 +12,9 @@ public class TossPaymentConfig {
   @Value("${payment.toss.test_client_api_key}")
   private String testClientApiKey;
 
+  @Value("${payment.toss.test_secret_api_key}")
+  private String testSecretApiKey;
+
   @Value("${payment.toss.success_url}")
   private String successUrl;
 

@@ -11,14 +11,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import com.example.demo.config.TossPaymentConfig;
+
 @Service
 public class TossPaymentService {
-    private final String secretKey = "test_sk_oEjb0gm23PY9MXL026DkVpGwBJn5";
+    private final TossPaymentConfig tossPaymentConfig;
+
+    public TossPaymentService(TossPaymentConfig tossPaymentConfig) {
+        this.tossPaymentConfig = tossPaymentConfig;
+    }
 
     public boolean verifyPayment(String orderId, String paymentKey, int amount) {
         String apiUrl = "https://api.tosspayments.com/v1/payments/confirm";
         HttpHeaders headers = new HttpHeaders();
-        headers.setBasicAuth(secretKey, ""); // Basic Auth 사용
+        headers.setBasicAuth(tossPaymentConfig.getTestSecretApiKey(), ""); // Basic Auth 사용
         headers.setContentType(MediaType.APPLICATION_JSON);
 
         Map<String, Object> body = new HashMap<>();
@@ -35,7 +41,7 @@ public class TossPaymentService {
             System.out.println("Response Body: " + response.getBody());
             return response.getStatusCode() == HttpStatus.OK;
         } catch (Exception e) {
-        	System.out.println("Error during payment verification: " + e.getMessage());
+            System.out.println("Error during payment verification: " + e.getMessage());
             return false;
         }
     }
