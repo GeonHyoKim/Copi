@@ -1,0 +1,40 @@
+# Copi 로컬 실행용 설정 예시
+#
+# 실제 비밀번호·API 키는 이 파일에 적지 말고 환경 변수로 전달하세요.
+# (IntelliJ: Run/Debug Configurations > Environment variables,
+#  터미널: export DB_PASSWORD=... 처럼 지정)
+#
+# 필요한 환경 변수
+#   DB_PASSWORD    로컬 MySQL 계정 비밀번호
+#   TOSS_CLIENT_KEY 토스페이먼츠 테스트 클라이언트 키 (test_ck_...)
+#   TOSS_SECRET_KEY 토스페이먼츠 테스트 시크릿 키 (test_sk_...)
+
+spring:
+  application:
+    name: demo
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp/
+      suffix: .jsp
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/kgh?useUnicode=true&characterEncoding=utf8&autoReconnect=true&serverTimezone=Asia/Seoul&useOldAliasMetadataBehavior=true&zeroDateTimeNehavior=convertToNull
+    username: root
+    # 비밀번호가 없는 로컬 MySQL이라면 빈 값으로 두어도 됩니다.
+    password: ${DB_PASSWORD:}
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+
+custom:
+  file:
+    dir: C:/kgh/upload
+
+payment:
+  toss:
+    test_client_api_key: ${TOSS_CLIENT_KEY:}
+    test_secret_api_key: ${TOSS_SECRET_KEY:}
+    success_url: "http://localhost:8080/api/v1/payment/toss/success"
+    fail_url: "http://localhost:8080/api/v1/payment/toss/fail"
